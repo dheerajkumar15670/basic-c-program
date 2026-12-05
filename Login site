@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define ROWS 10
+#define COLS 20
+#define GENERATIONS 5
+
+void init_grid(int grid[ROWS][COLS]) {
+    srand((unsigned int)time(NULL));
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            grid[i][j] = rand() % 2;
+        }
+    }
+}
+
+void print_grid(int grid[ROWS][COLS], int gen) {
+    printf("Generation %d:\n", gen);
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            putchar(grid[i][j] ? '#' : '.');
+        }
+        putchar('\n');
+    }
+    putchar('\n');
+}
+
+int count_neighbors(int grid[ROWS][COLS], int r, int c) {
+    int count = 0;
+    for (int dr = -1; dr <= 1; dr++) {
+        for (int dc = -1; dc <= 1; dc++) {
+            if (dr == 0 && dc == 0) continue;
+            int nr = r + dr;
+            int nc = c + dc;
+            if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS) {
+                count += grid[nr][nc];
+            }
+        }
+    }
+    return count;
+}
+
+void next_generation(int current[ROWS][COLS], int next[ROWS][COLS]) {
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            int neighbors = count_neighbors(current, i, j
